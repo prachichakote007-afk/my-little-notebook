@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Little Notebook ✨</title>
+
+  <!-- Playful rounded Google Fonts: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle floating background decorations (clouds, stars, flowers) -->
+  <div class="bg-decorations" aria-hidden="true">
+    <span class="deco deco-1">☁️</span>
+    <span class="deco deco-2">✨</span>
+    <span class="deco deco-3">🌸</span>
+    <span class="deco deco-4">⭐</span>
+    <span class="deco deco-5">🌼</span>
+  </div>
+
+  <!-- =========================================================
+       LOGIN / PASSKEY LOCK SCREEN
+       ========================================================= -->
+  <div id="auth-screen" class="auth-screen hidden" aria-label="Login screen">
+    <div class="auth-card">
+      <div class="auth-icon">🔐📓</div>
+      <h1 class="auth-title">My Little Notebook</h1>
+      <p class="auth-subtitle">Sign in with your username &amp; passkey to keep your notes private.</p>
+
+      <div class="note-type-toggle auth-tabs" role="tablist">
+        <button type="button" class="type-pill active" id="auth-tab-login">🔑 Sign In</button>
+        <button type="button" class="type-pill" id="auth-tab-signup">✨ Create Account</button>
+      </div>
+
+      <form id="auth-form">
+        <label class="form-label" for="auth-username">Username</label>
+        <input
+          type="text"
+          id="auth-username"
+          class="form-input"
+          placeholder="e.g. prachi"
+          autocomplete="username"
+          required
+        />
+
+        <label class="form-label" for="auth-passkey">Passkey / PIN</label>
+        <div class="passkey-input-wrap">
+          <input
+            type="password"
+            id="auth-passkey"
+            class="form-input"
+            placeholder="Enter your secret passkey..."
+            minlength="4"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="icon-btn toggle-pass-btn" id="toggle-passkey-btn" title="Show/Hide passkey">👁️</button>
+        </div>
+
+        <p id="auth-error" class="auth-error hidden"></p>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="auth-submit-btn">
+          🔓 Unlock My Notebook
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <button type="button" class="btn btn-google" id="google-login-btn">
+        <span class="google-g" aria-hidden="true">G</span>
+        Continue with Google
+      </button>
+
+      <!-- Quick Gmail Account Input (shown when Continue with Google is clicked) -->
+      <form id="google-email-form" class="google-email-form hidden">
+        <label class="form-label" for="google-email-input">Your Google (Gmail) Address</label>
+        <input
+          type="email"
+          id="google-email-input"
+          class="form-input"
+          placeholder="you@gmail.com"
+          required
+        />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft btn-small" id="google-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-small">Sign in with Gmail</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="app-wrapper hidden" id="app-wrapper">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand" id="brand-home-btn" role="button" tabindex="0" title="Go to Home">
+        <span class="brand-icon" aria-hidden="true">📓</span>
+        <div>
+          <h1 class="brand-title">My Little Notebook</h1>
+          <p class="brand-subtitle">Cozy space for your thoughts</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Links + Theme Toggle -->
+      <div class="header-actions">
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <button class="nav-pill active" id="desktop-home-btn" type="button">
+            <span>🏠</span> Home
+          </button>
+          <button class="nav-pill" id="desktop-search-btn" type="button">
+            <span>🔍</span> Search
+          </button>
+        </nav>
+
+        <button
+          class="theme-toggle-btn"
+          id="open-theme-modal-btn"
+          type="button"
+          title="Customize Theme"
+          aria-label="Customize Theme"
+        >
+          🎨
+        </button>
+
+        <button
+          class="theme-toggle-btn"
+          id="theme-toggle-btn"
+          type="button"
+          title="Toggle Dark Mode"
+          aria-label="Toggle Dark Mode"
+        >
+          🌙
+        </button>
+
+        <div class="user-badge" id="user-badge" title="Signed in user">
+          <span id="current-user-label">👤 User</span>
+          <button class="icon-btn" id="logout-btn" type="button" title="Lock &amp; Sign Out" aria-label="Lock and Sign Out">🔒</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         VIEW 1: HOME SCREEN (Vision Board + Notebooks Grid)
+         ========================================================= -->
+    <main id="home-view" class="view active">
+      <!-- Vision Board Section (Displayed first on Home) -->
+      <section class="vision-board-section" aria-label="My Vision Board">
+        <div class="section-bar">
+          <h2 class="section-title">
+            <span>🌟</span> My Vision Board
+          </h2>
+          <label class="btn btn-primary" for="vision-board-input">
+            + Add Photo
+          </label>
+          <input
+            type="file"
+            id="vision-board-input"
+            accept="image/*"
+            multiple
+            class="hidden"
+          />
+        </div>
+
+        <!-- Vision Board Photos Grid -->
+        <div id="vision-board-grid" class="vision-board-grid"></div>
+
+        <!-- Empty State when no vision board photos are uploaded yet -->
+        <div id="vision-board-empty" class="vision-empty">
+          <span class="vision-empty-icon">🖼️✨</span>
+          <p>Pin your dreams, goals &amp; aesthetic inspiration here!</p>
+          <label class="btn btn-soft btn-small" for="vision-board-input">
+            📷 Upload Vision Photos
+          </label>
+        </div>
+      </section>
+
+      <div class="section-bar">
+        <h2 class="section-title">
+          <span>📚</span> My Notebooks
+        </h2>
+        <button class="btn btn-primary" id="new-notebook-btn" type="button">
+          + New Notebook
+        </button>
+      </div>
+
+      <!-- Notebooks Grid (2 columns on mobile, more on desktop) -->
+      <div id="notebooks-grid" class="notebooks-grid"></div>
+
+      <!-- Empty State when no notebooks exist -->
+      <div id="notebooks-empty" class="empty-state hidden">
+        <div class="empty-illustration">🐰📖</div>
+        <h3>No notebooks yet!</h3>
+        <p>Create your first cute notebook to start collecting notes.</p>
+        <button class="btn btn-primary" id="empty-new-notebook-btn" type="button">
+          + New Notebook
+        </button>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         VIEW 2: NOTEBOOK DETAIL SCREEN (Sticky Notes Grid)
+         ========================================================= -->
+    <main id="notebook-view" class="view hidden">
+      <div class="notebook-topbar">
+        <button class="btn btn-soft" id="back-home-btn" type="button">
+          ← Back
+        </button>
+        <div class="notebook-heading">
+          <h2 id="current-notebook-title" class="section-title">Notebook</h2>
+          <span id="current-notebook-count" class="count-badge">0 notes</span>
+        </div>
+        <button class="btn btn-primary" id="add-note-btn" type="button">
+          Add Note +
+        </button>
+      </div>
+
+      <!-- Search bar inside the notebook -->
+      <div class="search-box" id="notebook-search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="notebook-search-input"
+          class="search-input"
+          placeholder="Search notes by title or text..."
+          aria-label="Search notes in this notebook"
+        />
+      </div>
+
+      <!-- Notebook Page Mode Tabs (Sticky Grid, To-Do List, Study Notes, Diary) -->
+      <div class="notebook-mode-tabs" role="tablist" aria-label="Notebook page style">
+        <button type="button" class="mode-tab active" data-mode="grid">✨ Sticky Grid</button>
+        <button type="button" class="mode-tab" data-mode="todo">✅ To-Do List</button>
+        <button type="button" class="mode-tab" data-mode="lined">📓 Study Notes</button>
+        <button type="button" class="mode-tab" data-mode="diary">💜 Diary</button>
+      </div>
+
+      <!-- MODE 1: Sticky Notes Grid -->
+      <div id="mode-grid-panel">
+        <div id="notes-grid" class="notes-grid"></div>
+
+        <!-- Empty State when notebook has no notes or no search match -->
+        <div id="notes-empty" class="empty-state hidden">
+          <div class="empty-illustration" id="notes-empty-icon">📝🌸</div>
+          <h3 id="notes-empty-title">No notes yet, write your first one!</h3>
+          <p id="notes-empty-text">Tap "Add Note +" to jot down a cute thought.</p>
+        </div>
+      </div>
+
+      <!-- MODE 2: To-Do List Page ("one step at a time") -->
+      <section id="mode-todo-panel" class="paper-page todo-paper hidden" aria-label="To-Do List">
+        <div class="todo-header">
+          <span class="todo-sticker">focus · plan · achieve ♥</span>
+          <h3 class="todo-banner">to do list</h3>
+          <p class="todo-sub">one step at a time ♥</p>
+        </div>
+
+        <div class="todo-add-row">
+          <input
+            type="text"
+            id="todo-new-input"
+            class="form-input"
+            placeholder="Write a task to add..."
+          />
+          <button type="button" class="btn btn-primary" id="todo-add-btn">+ Add</button>
+        </div>
+
+        <ul id="todo-list-items" class="todo-pastel-list"></ul>
+
+        <p class="paper-quote">✨ do your best and take rest. you're doing great! ♥</p>
+      </section>
+
+      <!-- MODE 3: Study Notes Lined Binder Page -->
+      <section id="mode-lined-panel" class="paper-page lined-paper hidden" aria-label="Study Notes">
+        <div class="lined-top-row">
+          <div class="subject-date-box">
+            <label>Subject: <input type="text" id="lined-subject" placeholder="e.g. Biology" /></label>
+            <label>Date: <input type="text" id="lined-date" placeholder="e.g. Dec 23" /></label>
+          </div>
+          <h3 class="lined-title">NOTES ♥</h3>
+        </div>
+
+        <div class="lined-layout">
+          <div class="lined-main">
+            <textarea
+              id="lined-main-text"
+              class="lined-textarea"
+              rows="12"
+              placeholder="Write your lecture or study notes here..."
+            ></textarea>
+          </div>
+          <aside class="lined-sidebar">
+            <div class="side-box">
+              <span class="side-box-tag">Key Points</span>
+              <textarea id="lined-keypoints" rows="4" placeholder="• Main ideas..."></textarea>
+            </div>
+            <div class="side-box side-box-dashed">
+              <span class="side-box-tag">Important</span>
+              <textarea id="lined-important" rows="3" placeholder="★ Don't forget..."></textarea>
+            </div>
+            <div class="side-box">
+              <span class="side-box-tag">To Review</span>
+              <textarea id="lined-review" rows="3" placeholder="○ Topics to revise..."></textarea>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- MODE 4: Personal Diary Page -->
+      <section id="mode-diary-panel" class="paper-page diary-paper hidden" aria-label="Personal Diary">
+        <div class="diary-header">
+          <input
+            type="text"
+            id="diary-title-input"
+            class="diary-title-input"
+            value="My Personal Diary 💜"
+            placeholder="Diary title..."
+            aria-label="Diary title"
+          />
+          <input
+            type="text"
+            id="diary-subtitle-input"
+            class="diary-sub-input"
+            value="This is me. My story, my life, my little universe ♥"
+            placeholder="Write your subtitle..."
+            aria-label="Diary subtitle"
+          />
+        </div>
+
+        <div class="diary-grid">
+          <!-- About Me + "me ♡" Polaroid -->
+          <div class="diary-card diary-card-wide">
+            <span class="diary-tag editable-text" contenteditable="true" data-label-key="aboutMe">About Me ♥</span>
+            <div class="aboutme-layout">
+              <div class="aboutme-fields">
+                <div class="aboutme-row">
+                  <span class="aboutme-label editable-text" contenteditable="true" data-label-key="lblName">Name:</span>
+                  <input type="text" id="diary-name" placeholder="Your name" />
+                </div>
+                <div class="aboutme-row">
+                  <span class="aboutme-label editable-text" contenteditable="true" data-label-key="lblNickname">Nickname:</span>
+                  <input type="text" id="diary-nickname" placeholder="Cute nickname" />
+                </div>
+                <div class="aboutme-row">
+                  <span class="aboutme-label editable-text" contenteditable="true" data-label-key="lblBirthday">Birthday:</span>
+                  <input type="text" id="diary-birthday" placeholder="e.g. May 14" />
+                </div>
+                <div class="aboutme-row">
+                  <span class="aboutme-label editable-text" contenteditable="true" data-label-key="lblHobby">Hobby:</span>
+                  <input type="text" id="diary-hobby" placeholder="Reading, drawing..." />
+                </div>
+                <div class="aboutme-row">
+                  <span class="aboutme-label editable-text" contenteditable="true" data-label-key="lblColor">Fav Color:</span>
+                  <input type="text" id="diary-color" placeholder="Pastel pink" />
+                </div>
+                <div class="aboutme-row">
+                  <span class="aboutme-label editable-text" contenteditable="true" data-label-key="lblQuote">Fav Quote:</span>
+                  <input type="text" id="diary-quote" placeholder="Be kind to your mind" />
+                </div>
+              </div>
+              <div id="diary-me-polaroid" class="polaroid-slot"></div>
+            </div>
+          </div>
+
+          <!-- Memories ♥ (4 Editable Polaroid Photo Frames) -->
+          <div class="diary-card diary-card-wide">
+            <span class="diary-tag editable-text" contenteditable="true" data-label-key="memories">Memories ♥</span>
+            <div id="diary-memories-grid" class="memories-grid"></div>
+          </div>
+
+          <div class="diary-card">
+            <span class="diary-tag editable-text" contenteditable="true" data-label-key="grateful">I'm Grateful For ♥</span>
+            <textarea id="diary-grateful" rows="4" placeholder="1. Sunny morning&#10;2. Good coffee..."></textarea>
+          </div>
+
+          <div class="diary-card">
+            <span class="diary-tag editable-text" contenteditable="true" data-label-key="plan">Today's Plan 🌼</span>
+            <textarea id="diary-plan" rows="4" placeholder="Morning: ...&#10;Afternoon: ...&#10;Evening: ..."></textarea>
+          </div>
+
+          <div class="diary-card">
+            <span class="diary-tag editable-text" contenteditable="true" data-label-key="selfCare">Self Care ✨</span>
+            <div id="diary-selfcare-list" class="diary-selfcare"></div>
+          </div>
+
+          <div class="diary-card">
+            <span class="diary-tag editable-text" contenteditable="true" data-label-key="future">Dear Future Me ♥</span>
+            <textarea id="diary-future" rows="4" placeholder="Write a kind note to your future self..."></textarea>
+          </div>
+        </div>
+
+        <div class="diary-bottom-bar">
+          <div class="mood-box">
+            <span class="diary-tag editable-text" contenteditable="true" data-label-key="mood">Current Mood</span>
+            <div id="diary-mood-picker" class="mood-picker"></div>
+          </div>
+          <div class="rate-box">
+            <span class="diary-tag editable-text" contenteditable="true" data-label-key="rate">Rate Today ♥</span>
+            <div id="diary-star-picker" class="star-picker"></div>
+          </div>
+        </div>
+
+        <!-- Save & Delete Controls for Diary -->
+        <div class="diary-actions-bar">
+          <button type="button" class="btn btn-danger btn-small" id="diary-clear-btn">
+            🗑️ Clear Diary
+          </button>
+          <div class="diary-save-group">
+            <button type="button" class="btn btn-soft btn-small" id="diary-save-note-btn">
+              📌 Save as Note
+            </button>
+            <button type="button" class="btn btn-primary btn-small" id="diary-save-btn">
+              💾 Save Diary
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         VIEW 3: GLOBAL SEARCH SCREEN (Search across all notebooks)
+         ========================================================= -->
+    <main id="search-view" class="view hidden">
+      <div class="section-bar">
+        <h2 class="section-title">
+          <span>🔍</span> Search All Notes
+        </h2>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="global-search-input"
+          class="search-input"
+          placeholder="Type to search across all notebooks..."
+          aria-label="Search all notes"
+        />
+      </div>
+
+      <div id="global-search-results" class="notes-grid"></div>
+
+      <div id="global-search-empty" class="empty-state hidden">
+        <div class="empty-illustration">☁️🔍</div>
+        <h3 id="global-search-empty-title">Find any note</h3>
+        <p id="global-search-empty-text">Start typing above to filter your notes by title or text.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ========================================================= -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-nav-btn active" id="mobile-home-btn" type="button">
+      <span class="bottom-nav-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-btn" id="mobile-search-btn" type="button">
+      <span class="bottom-nav-icon">🔍</span>
+      <span>Search</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       MODAL 1: CREATE / EDIT NOTEBOOK
+       ========================================================= -->
+  <div id="notebook-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="notebook-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="notebook-modal-title">New Notebook ✨</h3>
+        <button class="icon-btn close-modal-btn" data-close="notebook-modal" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="notebook-form">
+        <input type="hidden" id="notebook-id-input" />
+
+        <label class="form-label" for="notebook-name-input">Notebook Name</label>
+        <input
+          type="text"
+          id="notebook-name-input"
+          class="form-input"
+          placeholder="e.g., My Diary, Gratitude, Study..."
+          maxlength="32"
+          required
+        />
+
+        <label class="form-label">Default Page Style</label>
+        <select id="notebook-style-input" class="form-input">
+          <option value="grid">✨ Sticky Notes Grid</option>
+          <option value="todo">✅ To-Do List</option>
+          <option value="lined">📓 Study Notes (Lined)</option>
+          <option value="diary">💜 Personal Diary</option>
+        </select>
+
+        <label class="form-label">Choose a Cover</label>
+        <div id="cover-picker" class="cover-picker">
+          <!-- Cover options are rendered by app.js -->
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-soft" data-close="notebook-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Notebook</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: CREATE / EDIT NOTE
+       ========================================================= -->
+  <div id="note-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="note-modal-title">Add Note 📝</h3>
+        <button class="icon-btn close-modal-btn" data-close="note-modal" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="note-form">
+        <input type="hidden" id="note-id-input" />
+
+        <label class="form-label" for="note-title-input">Title</label>
+        <input
+          type="text"
+          id="note-title-input"
+          class="form-input"
+          placeholder="Give your note a title..."
+          maxlength="60"
+          required
+        />
+
+        <label class="form-label">Note Type</label>
+        <div class="note-type-toggle" role="group" aria-label="Note type">
+          <button type="button" class="type-pill active" id="type-text-btn" data-type="text">
+            📝 Text Note
+          </button>
+          <button type="button" class="type-pill" id="type-checklist-btn" data-type="checklist">
+            ☑️ Checklist
+          </button>
+        </div>
+
+        <!-- Text Note Input -->
+        <div id="text-note-section">
+          <label class="form-label" for="note-text-input">Note</label>
+          <textarea
+            id="note-text-input"
+            class="form-textarea"
+            rows="4"
+            placeholder="Write your thoughts here..."
+          ></textarea>
+        </div>
+
+        <!-- Checklist Note Input -->
+        <div id="checklist-note-section" class="hidden">
+          <label class="form-label">Checklist Items</label>
+          <div id="checklist-builder" class="checklist-builder"></div>
+          <button type="button" class="btn btn-soft btn-small" id="add-checklist-item-btn">
+            + Add Item
+          </button>
+        </div>
+
+        <label class="form-label">Attach Image (optional)</label>
+        <div class="image-upload-box">
+          <label class="btn btn-soft btn-small" for="note-image-input">
+            📷 Choose Image
+          </label>
+          <input
+            type="file"
+            id="note-image-input"
+            accept="image/*"
+            class="hidden"
+          />
+          <div id="note-image-preview-wrap" class="image-preview-wrap hidden">
+            <img id="note-image-preview" src="" alt="Note attachment preview" />
+            <button type="button" class="icon-btn remove-image-btn" id="remove-note-image-btn" title="Remove image" aria-label="Remove image">✕</button>
+          </div>
+        </div>
+
+        <label class="form-label">Sticky Note Color</label>
+        <div id="note-color-picker" class="color-picker">
+          <!-- Color swatches rendered by app.js -->
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-soft" data-close="note-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CONFIRM DELETE
+       ========================================================= -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card modal-small">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Are you sure? 🥺</h3>
+        <button class="icon-btn close-modal-btn" data-close="confirm-modal" type="button" aria-label="Close">✕</button>
+      </div>
+      <p id="confirm-modal-message" class="confirm-message">
+        Do you really want to delete this item?
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-soft" data-close="confirm-modal" type="button">Keep it</button>
+        <button class="btn btn-danger" id="confirm-delete-btn" type="button">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: CUSTOMIZE THEME
+       ========================================================= -->
+  <div id="theme-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="theme-modal-title">Customize Theme 🎨</h3>
+        <button class="icon-btn close-modal-btn" data-close="theme-modal" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <label class="form-label">Pastel Presets</label>
+      <div id="theme-presets" class="theme-presets">
+        <!-- Preset buttons rendered by app.js -->
+      </div>
+
+      <label class="form-label">Pick Your Own Colors</label>
+      <div class="custom-color-row">
+        <label class="custom-color-item">
+          <span>Accent</span>
+          <input type="color" id="custom-accent-input" value="#f28ba8" />
+        </label>
+        <label class="custom-color-item">
+          <span>Background</span>
+          <input type="color" id="custom-bg-input" value="#fffdf7" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-soft" id="reset-theme-btn" type="button">Reset Default</button>
+        <button class="btn btn-primary" data-close="theme-modal" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

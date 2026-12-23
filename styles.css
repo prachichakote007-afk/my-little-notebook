@@ -1,0 +1,1880 @@
+/* =========================================================
+   My Little Notebook — Pastel Stylesheet
+   Soft colors, rounded corners, stitched borders & mobile-first grid
+   ========================================================= */
+
+:root {
+  /* Core pastel palette */
+  --cream: #fffdf7;
+  --cream-warm: #faf3e0;
+  --pink: #ffd6e0;
+  --pink-deep: #f28ba8;
+  --mint: #d4f4e2;
+  --lavender: #e5d9f2;
+  --sky: #d6eeff;
+  --butter: #fff3c4;
+
+  /* Text & UI neutrals */
+  --text-main: #4a3f4b;
+  --text-muted: #847786;
+  --border-soft: #eadce2;
+  --white: #ffffff;
+  --danger: #ff8fa3;
+  --danger-deep: #e05a74;
+
+  /* Shadows & radii */
+  --shadow-soft: 0 8px 20px rgba(130, 100, 120, 0.1);
+  --shadow-hover: 0 12px 26px rgba(130, 100, 120, 0.16);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  /* Customizable theme variables */
+  --theme-accent: #f28ba8;
+  --theme-accent-soft: #ffd6e0;
+  --theme-bg: linear-gradient(160deg, var(--cream) 0%, #fff6f9 55%, #f4f9ff 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Quicksand', 'Nunito', sans-serif;
+  color: var(--text-main);
+  background: var(--theme-bg);
+  min-height: 100vh;
+  /* Extra bottom padding on mobile so content isn't hidden behind the bottom nav */
+  padding-bottom: 90px;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   Floating Background Decorations
+   ========================================================= */
+.bg-decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.deco {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.45;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.deco-1 { top: 8%; left: 5%; animation-delay: 0s; }
+.deco-2 { top: 15%; right: 8%; animation-delay: 1.2s; }
+.deco-3 { bottom: 20%; left: 4%; animation-delay: 2.4s; }
+.deco-4 { bottom: 16%; right: 6%; animation-delay: 0.8s; }
+.deco-5 { top: 52%; right: 3%; animation-delay: 1.8s; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+
+/* =========================================================
+   Layout Container & Header
+   ========================================================= */
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 18px 16px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 12px 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brand-icon {
+  font-size: 2rem;
+  background: var(--theme-accent-soft);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(130, 100, 120, 0.2);
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Header right-side actions (desktop nav + theme toggle) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle-btn {
+  border: 2px solid var(--border-soft);
+  background: var(--cream-warm);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.08) rotate(8deg);
+}
+
+/* Desktop navigation hidden on mobile */
+.desktop-nav {
+  display: none;
+  gap: 8px;
+}
+
+.nav-pill {
+  border: 2px solid transparent;
+  background: var(--cream-warm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-pill:hover {
+  transform: translateY(-2px);
+}
+
+.nav-pill.active {
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+}
+
+/* =========================================================
+   Buttons & Section Bars
+   ========================================================= */
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(130, 100, 120, 0.16);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--theme-accent);
+  color: var(--white);
+}
+
+.btn-soft {
+  background: var(--white);
+  color: var(--text-main);
+  border: 2px solid var(--border-soft);
+}
+
+.btn-danger {
+  background: var(--danger-deep);
+  color: var(--white);
+}
+
+.icon-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.12);
+  background: var(--white);
+}
+
+/* =========================================================
+   Notebooks Grid (Mobile-first: 2 cards per row)
+   ========================================================= */
+.notebooks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.notebook-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.notebook-card:hover {
+  transform: translateY(-5px) rotate(-0.5deg);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Cute binder clasp tab on the right side of each notebook */
+.notebook-clasp {
+  position: absolute;
+  right: 0;
+  top: 42%;
+  width: 34px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px dashed #c8b6c2;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  display: flex;
+  align-items: center;
+  padding-left: 7px;
+  box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.06);
+  z-index: 2;
+}
+
+.notebook-clasp::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 1.5px solid #c8b6c2;
+}
+
+/* Cover area holds the SVG / pattern */
+.notebook-cover-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px 8px;
+}
+
+.notebook-cover-art svg {
+  width: 82px;
+  height: 82px;
+  filter: drop-shadow(0 4px 6px rgba(100, 80, 90, 0.12));
+}
+
+/* Dashed "stitched" label box at the bottom of the notebook */
+.notebook-label {
+  background: rgba(255, 255, 255, 0.94);
+  margin: 0 10px 10px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  border: 2px dashed #cbb8c4;
+  position: relative;
+  z-index: 2;
+}
+
+.notebook-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notebook-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.notebook-count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.card-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* =========================================================
+   Notebook Detail View & Search Bar
+   ========================================================= */
+.notebook-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.notebook-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.count-badge {
+  background: var(--lavender);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed #b9a4d1;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--white);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  padding: 12px 18px 12px 44px;
+  box-shadow: var(--shadow-soft);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: var(--pink-deep);
+  box-shadow: 0 0 0 4px rgba(255, 214, 224, 0.55);
+}
+
+/* =========================================================
+   Sticky Notes Grid (2 per row on mobile, more on desktop)
+   ========================================================= */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.note-card {
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-soft);
+  border: 2px dashed rgba(130, 100, 120, 0.22);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 155px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+}
+
+.note-card:hover {
+  transform: translateY(-4px) rotate(0.6deg);
+  box-shadow: var(--shadow-hover);
+}
+
+.note-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.note-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.note-body {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-main);
+  white-space: pre-wrap;
+  word-break: break-word;
+  flex: 1;
+}
+
+.note-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1.5px dashed rgba(130, 100, 120, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.note-notebook-tag {
+  background: rgba(255, 255, 255, 0.75);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+}
+
+/* =========================================================
+   Empty States
+   ========================================================= */
+.empty-state {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px dashed var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 36px 20px;
+  margin-top: 12px;
+}
+
+.empty-illustration {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.empty-state h3 {
+  font-size: 1.12rem;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+
+/* =========================================================
+   Mobile Bottom Navigation Bar
+   ========================================================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid var(--border-soft);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 16px 10px;
+  z-index: 20;
+  box-shadow: 0 -6px 20px rgba(130, 100, 120, 0.08);
+}
+
+.bottom-nav-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 22px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bottom-nav-icon {
+  font-size: 1.25rem;
+}
+
+.bottom-nav-btn.active {
+  background: var(--theme-accent-soft);
+  color: var(--text-main);
+}
+
+/* =========================================================
+   Modals (Create/Edit Notebook, Note & Confirm Delete)
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 63, 75, 0.35);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  background: var(--cream);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  box-shadow: 0 18px 40px rgba(74, 63, 75, 0.2);
+  animation: popIn 0.2s ease;
+}
+
+.modal-small {
+  max-width: 360px;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin: 12px 0 6px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--white);
+  border: 2px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 10px 14px;
+  outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--pink-deep);
+}
+
+/* Note Type Toggle (Text Note vs Checklist) */
+.note-type-toggle {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.type-pill {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--white);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.type-pill.active {
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+  color: var(--text-main);
+}
+
+/* Checklist Builder inside Add/Edit Note Modal */
+.checklist-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 190px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  padding-right: 2px;
+}
+
+.checklist-builder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checklist-builder-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pink-deep);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checklist-builder-row input[type='text'] {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--white);
+  border: 2px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 7px 12px;
+  outline: none;
+}
+
+.checklist-builder-row input[type='text']:focus {
+  border-color: var(--pink-deep);
+}
+
+.btn-small {
+  padding: 7px 14px;
+  font-size: 0.84rem;
+}
+
+/* Interactive Checklist on Sticky Note Cards */
+.note-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.note-checklist-item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--pink-deep);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.note-checklist-item.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Cover Picker Grid inside Notebook Modal */
+.cover-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cover-option {
+  border: 2.5px solid transparent;
+  border-radius: 14px;
+  height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  padding: 4px;
+}
+
+.cover-option:hover {
+  transform: scale(1.05);
+}
+
+.cover-option.selected {
+  border-color: var(--text-main);
+  box-shadow: 0 4px 10px rgba(74, 63, 75, 0.18);
+}
+
+.cover-option svg {
+  width: 34px;
+  height: 34px;
+}
+
+.cover-option-name {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+/* Sticky Note Color Picker */
+.color-picker {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+.color-swatch.selected {
+  border-color: var(--text-main);
+  transform: scale(1.12);
+}
+
+.confirm-message {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Utility class */
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   Cover Pattern Helpers (Pure CSS backgrounds)
+   ========================================================= */
+.pattern-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.pattern-gingham {
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.35) 50%, transparent 50%);
+  background-size: 20px 20px;
+}
+
+/* =========================================================
+   Responsive Breakpoints (Tablet & Desktop)
+   ========================================================= */
+@media (min-width: 640px) {
+  body {
+    padding-bottom: 32px;
+  }
+
+  .desktop-nav {
+    display: flex;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .notebooks-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .notes-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (min-width: 920px) {
+  .notebooks-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .notes-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* =========================================================
+   Cozy Dark Mode Theme
+   ========================================================= */
+body.dark-mode {
+  --text-main: #f5edf8;
+  --text-muted: #bfb2c9;
+  --border-soft: #433a57;
+  --cream: #241f31;
+  --cream-warm: #312a42;
+  --white: #2d273c;
+  --shadow-soft: 0 8px 22px rgba(8, 5, 16, 0.4);
+  --shadow-hover: 0 12px 28px rgba(8, 5, 16, 0.55);
+
+  background: linear-gradient(160deg, #1b1726 0%, #241d33 55%, #1a2234 100%);
+  color: var(--text-main);
+}
+
+body.dark-mode .app-header,
+body.dark-mode .bottom-nav,
+body.dark-mode .empty-state {
+  background: rgba(38, 32, 52, 0.9);
+}
+
+body.dark-mode .nav-pill.active,
+body.dark-mode .bottom-nav-btn.active,
+body.dark-mode .type-pill.active {
+  background: #5a3d5c;
+  border-color: #f28ba8;
+  color: #fff5fa;
+}
+
+body.dark-mode .count-badge {
+  background: #3d3354;
+  color: #f5edf8;
+  border-color: #7c69a3;
+}
+
+body.dark-mode .notebook-label {
+  background: rgba(36, 31, 49, 0.94);
+  border-color: #6a5b80;
+}
+
+body.dark-mode .notebook-clasp {
+  background: rgba(36, 31, 49, 0.94);
+  border-color: #6a5b80;
+}
+
+/* Keep sticky-note cards pastel & readable with dark ink */
+body.dark-mode .note-card {
+  color: #3f3442;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+body.dark-mode .note-card .note-title,
+body.dark-mode .note-card .note-body,
+body.dark-mode .note-card .note-checklist-item {
+  color: #3f3442;
+}
+
+body.dark-mode .note-card .note-footer,
+body.dark-mode .note-card .note-checklist-item.done span {
+  color: #6e5f70;
+}
+
+body.dark-mode .note-card .note-notebook-tag {
+  background: rgba(255, 255, 255, 0.65);
+  color: #3f3442;
+}
+
+body.dark-mode .icon-btn {
+  background: rgba(45, 39, 60, 0.88);
+  color: #f5edf8;
+}
+
+body.dark-mode .note-card .icon-btn {
+  background: rgba(255, 255, 255, 0.8);
+  color: #3f3442;
+}
+
+/* =========================================================
+   Image Upload & Note Card Images
+   ========================================================= */
+.image-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.image-preview-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.image-preview-wrap img {
+  max-width: 100%;
+  max-height: 130px;
+  border-radius: 12px;
+  border: 2px solid var(--border-soft);
+  object-fit: cover;
+  display: block;
+}
+
+.remove-image-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  font-size: 0.75rem;
+}
+
+.note-image {
+  width: 100%;
+  max-height: 165px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  display: block;
+}
+
+/* =========================================================
+   Custom Theme Modal Controls
+   ========================================================= */
+.theme-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.theme-preset-btn {
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: var(--white);
+  border: 2px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-preset-btn:hover {
+  transform: translateY(-2px);
+}
+
+.theme-preset-btn.selected {
+  border-color: var(--theme-accent);
+  box-shadow: 0 4px 10px rgba(130, 100, 120, 0.15);
+}
+
+.theme-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+}
+
+.custom-color-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.custom-color-item {
+  flex: 1;
+  background: var(--white);
+  border: 2px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.custom-color-item input[type='color'] {
+  width: 34px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Vision Board Section (Home Page)
+   ========================================================= */
+.vision-board-section {
+  background: rgba(255, 255, 255, 0.82);
+  border: 2px dashed var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+body.dark-mode .vision-board-section {
+  background: rgba(38, 32, 52, 0.88);
+}
+
+.vision-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.vision-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  transition: transform 0.22s ease;
+}
+
+.vision-item:hover {
+  transform: translateY(-3px) rotate(0.5deg);
+}
+
+.vision-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vision-delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  font-size: 0.78rem;
+}
+
+.vision-empty {
+  text-align: center;
+  padding: 18px 12px;
+  color: var(--text-muted);
+}
+
+.vision-empty-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.vision-empty p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 640px) {
+  .vision-board-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 920px) {
+  .vision-board-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* =========================================================
+   Notebook Page Mode Tabs & Templates (To-Do, Lined, Diary)
+   ========================================================= */
+.notebook-mode-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.mode-tab {
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--white);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.mode-tab:hover {
+  transform: translateY(-2px);
+}
+
+.mode-tab.active {
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+  color: var(--text-main);
+}
+
+.paper-page {
+  background: #fffdf7;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  color: #4a3f4b;
+}
+
+/* --- To-Do List Template --- */
+.todo-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.todo-sticker {
+  display: inline-block;
+  background: #d6eeff;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.todo-banner {
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: #ffd6e0;
+  display: inline-block;
+  padding: 4px 22px;
+  border-radius: var(--radius-pill);
+  margin: 4px 0;
+}
+
+.todo-sub {
+  font-size: 0.86rem;
+  color: #847786;
+  font-weight: 600;
+}
+
+.todo-add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.todo-pastel-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-pastel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 2px dashed #e2d4dc;
+}
+
+.todo-circle-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #5f5260;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.todo-pastel-row.done .todo-circle-check {
+  background: #5f5260;
+  color: #ffffff;
+}
+
+.todo-pastel-text {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.todo-pastel-row.done .todo-pastel-text {
+  text-decoration: line-through;
+  color: #9b8e9d;
+}
+
+.paper-quote {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #7c6d7e;
+  background: #fff3c4;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+
+/* --- Study Notes Lined Binder Template --- */
+.lined-paper {
+  background: #fcf6eb;
+  border-left: 10px solid #e8d5bd;
+}
+
+.lined-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.subject-date-box {
+  border: 2px dashed #c7b097;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: #fffdf8;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.subject-date-box input {
+  border: none;
+  border-bottom: 1.5px solid #d5c1aa;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 600;
+  color: #4a3f4b;
+  outline: none;
+  padding: 2px 4px;
+}
+
+.lined-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #6b4f3a;
+}
+
+.lined-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.lined-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 28px;
+  color: #4a3f4b;
+  background-color: #fffdf8;
+  background-image: repeating-linear-gradient(transparent, transparent 27px, #e8dccb 28px);
+  border: 2px solid #e5d5c1;
+  border-radius: 14px;
+  padding: 6px 14px;
+  outline: none;
+  resize: vertical;
+}
+
+.lined-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-box {
+  background: #fffdf8;
+  border: 2px solid #d8c3ab;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.side-box-dashed {
+  border-style: dashed;
+}
+
+.side-box-tag {
+  display: inline-block;
+  background: #8b6a4f;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.side-box textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #4a3f4b;
+  outline: none;
+  resize: vertical;
+}
+
+@media (min-width: 720px) {
+  .lined-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* --- Personal Diary Template --- */
+.diary-paper {
+  background: #fdf8ff;
+}
+
+.diary-header {
+  text-align: center;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.diary-title-input {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #7b5fa6;
+  background: transparent;
+  border: 2px dashed transparent;
+  border-radius: 12px;
+  padding: 4px 10px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.diary-sub-input {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #847786;
+  background: transparent;
+  border: 2px dashed transparent;
+  border-radius: 10px;
+  padding: 3px 10px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.diary-title-input:hover,
+.diary-title-input:focus,
+.diary-sub-input:hover,
+.diary-sub-input:focus {
+  border-color: #d6c5eb;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.diary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .diary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.diary-card {
+  background: #ffffff;
+  border: 2px dashed #d6c5eb;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diary-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: #e5d9f2;
+  color: #4a3f4b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.diary-card textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a3f4b;
+  outline: none;
+  resize: vertical;
+}
+
+.diary-selfcare {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.selfcare-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.selfcare-item input {
+  accent-color: #9d84d1;
+  width: 16px;
+  height: 16px;
+}
+
+.diary-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed #e5d9f2;
+}
+
+.mood-picker,
+.star-picker {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.mood-btn,
+.star-btn {
+  border: 2px solid transparent;
+  background: #f5effa;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mood-btn.active,
+.star-btn.active {
+  border-color: #9d84d1;
+  background: #e5d9f2;
+  transform: scale(1.1);
+}
+
+/* --- About Me, Polaroid Frames & Diary Save/Delete --- */
+@media (min-width: 640px) {
+  .diary-card-wide {
+    grid-column: span 2;
+  }
+}
+
+.aboutme-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .aboutme-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.aboutme-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.aboutme-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #5c4f5e;
+}
+
+.aboutme-label {
+  flex-shrink: 0;
+}
+
+.aboutme-row input {
+  flex: 1;
+  border: none;
+  border-bottom: 1.5px dashed #d6c5eb;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #4a3f4b;
+  padding: 2px 4px;
+  outline: none;
+}
+
+.editable-text {
+  cursor: text;
+  outline: none;
+  border-radius: 8px;
+}
+
+.editable-text:hover,
+.editable-text:focus {
+  box-shadow: 0 0 0 2px #d6c5eb;
+}
+
+/* =========================================================
+   Login / Passkey Screen & User Badge
+   ========================================================= */
+.auth-screen {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 2px dashed var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 26px 22px;
+  box-shadow: var(--shadow-hover);
+  text-align: center;
+}
+
+body.dark-mode .auth-card {
+  background: rgba(38, 32, 52, 0.94);
+}
+
+.auth-icon {
+  font-size: 2.5rem;
+  margin-bottom: 6px;
+}
+
+.auth-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.auth-tabs {
+  margin-bottom: 14px;
+}
+
+.auth-card .form-label {
+  text-align: left;
+}
+
+.passkey-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passkey-input-wrap .form-input {
+  padding-right: 42px;
+}
+
+.toggle-pass-btn {
+  position: absolute;
+  right: 8px;
+}
+
+.auth-error {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--danger-deep);
+  background: rgba(255, 143, 163, 0.16);
+  padding: 7px 12px;
+  border-radius: 10px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cream-warm);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  padding: 3px 4px 3px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: var(--border-soft);
+}
+
+.btn-google {
+  width: 100%;
+  background: var(--white);
+  color: var(--text-main);
+  border: 2px solid var(--border-soft);
+  padding: 10px 16px;
+}
+
+.google-g {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff3c4;
+  color: #e05a74;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.google-email-form {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--border-soft);
+  text-align: left;
+}
+
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .memories-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.polaroid-card {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid #e7dcf2;
+  border-radius: 10px;
+  padding: 8px 8px 10px;
+  box-shadow: 0 5px 12px rgba(130, 100, 140, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Cute washi tape decoration on top of each Polaroid */
+.polaroid-card::before {
+  content: '';
+  width: 38px;
+  height: 11px;
+  background: rgba(229, 217, 242, 0.85);
+  border-radius: 3px;
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.polaroid-photo-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  background: #f5effa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  text-align: center;
+  padding: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #7b6c88;
+}
+
+.polaroid-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px dashed #dfd3ec;
+  background: transparent;
+  text-align: center;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4a3f4b;
+  outline: none;
+  padding: 2px;
+}
+
+.polaroid-remove-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  font-size: 0.7rem;
+  z-index: 2;
+}
+
+.diary-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed #e5d9f2;
+}
+
+.diary-save-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
